@@ -102,16 +102,24 @@ class BallChain:
     def _recalculate_positions(self):
         if not self.balls:
             return
-            
-        for i in range(1, len(self.balls)):
-            prev_ball = self.balls[i - 1]
-            curr_ball = self.balls[i]
-            curr_ball.position = prev_ball.position - self.ball_spacing
+        
+        if len(self.balls) > 0:
+            first_ball_pos = self.balls[0].position
+            for i in range(1, len(self.balls)):
+                self.balls[i].position = first_ball_pos - i * self.ball_spacing
             
     def update(self, dt):
+        if not self.balls:
+            return
+        
         speed_factor = self.speed * dt
+        self.balls[0].position += speed_factor
+        
+        for i in range(1, len(self.balls)):
+            expected_pos = self.balls[i - 1].position - self.ball_spacing
+            self.balls[i].position = expected_pos
+        
         for ball in self.balls:
-            ball.position += speed_factor
             ball.update_position(self.path)
             
     def get_ball_at_screen_pos(self, screen_x, screen_y):

@@ -20,21 +20,21 @@ class Level:
             self.name = "Easy Level"
             self.path = create_zigzag_path()
             self.target_score = 500
-            self.ball_speed = 1.2
+            self.ball_speed = 0.6
             self.spawn_interval = 3000
             self.color_count = 3
         elif self.level_number == 2:
             self.name = "Medium Level"
             self.path = create_spiral_path()
             self.target_score = 1000
-            self.ball_speed = 1.5
+            self.ball_speed = 0.8
             self.spawn_interval = 2500
             self.color_count = 4
         elif self.level_number == 3:
             self.name = "Hard Level"
             self.path = create_snake_path()
             self.target_score = 1500
-            self.ball_speed = 1.8
+            self.ball_speed = 1.0
             self.spawn_interval = 2000
             self.color_count = 5
         else:
@@ -42,7 +42,7 @@ class Level:
             path_type = random.choice([create_zigzag_path, create_spiral_path, create_snake_path])
             self.path = path_type()
             self.target_score = 1500 + (self.level_number - 3) * 500
-            self.ball_speed = 2.0 + (self.level_number - 3) * 0.2
+            self.ball_speed = 1.2 + (self.level_number - 3) * 0.15
             self.spawn_interval = max(1500, 2000 - (self.level_number - 3) * 100)
             self.color_count = min(6, 5 + (self.level_number - 3))
             

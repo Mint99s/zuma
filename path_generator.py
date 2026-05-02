@@ -16,7 +16,7 @@ def create_zigzag_path():
     
     points.append((SCREEN_WIDTH - 50, SCREEN_HEIGHT // 2))
     
-    return smooth_path(points)
+    return create_dense_path(points)
 
 def create_spiral_path():
     points = []
@@ -34,7 +34,7 @@ def create_spiral_path():
     
     points.append((CENTER_X, CENTER_Y + 50))
     
-    return smooth_path(points)
+    return create_dense_path(points)
 
 def create_snake_path():
     points = []
@@ -53,7 +53,30 @@ def create_snake_path():
     
     points.append((SCREEN_WIDTH // 2, SCREEN_HEIGHT - 50))
     
-    return smooth_path(points)
+    return create_dense_path(points)
+
+def create_dense_path(key_points, step=1):
+    dense_path = []
+    
+    for i in range(len(key_points) - 1):
+        x1, y1 = key_points[i]
+        x2, y2 = key_points[i + 1]
+        
+        dx = x2 - x1
+        dy = y2 - y1
+        distance = math.sqrt(dx * dx + dy * dy)
+        
+        steps = max(1, int(distance / step))
+        
+        for j in range(steps):
+            t = j / steps
+            x = int(x1 + dx * t)
+            y = int(y1 + dy * t)
+            dense_path.append((x, y))
+    
+    dense_path.append(key_points[-1])
+    
+    return dense_path
 
 def smooth_path(points, segments=10):
     smoothed = []
@@ -68,18 +91,18 @@ def smooth_path(points, segments=10):
     smoothed.append(points[-1])
     return smoothed
 
-def get_path_position(path, progress):
+def get_path_position(path, distance):
     if not path:
         return (0, 0)
     
-    if progress <= 0:
+    if distance <= 0:
         return path[0]
     
-    if progress >= len(path) - 1:
+    if distance >= len(path) - 1:
         return path[-1]
     
-    index = int(progress)
-    t = progress - index
+    index = int(distance)
+    t = distance - index
     
     if index < 0:
         return path[0]
