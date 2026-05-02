@@ -43,14 +43,14 @@ class PowerUpManager:
         return False
         
     def draw_effect_indicators(self, screen, font):
-        y_pos = 10
+        y_pos = 120
         for effect_type, effect_info in self.active_effects.items():
             if effect_info['active']:
                 text = ""
                 if effect_type == 'slow':
-                    text = "减速效果中..."
+                    text = "SLOW EFFECT ACTIVE"
                 elif effect_type == 'reverse':
-                    text = "倒退效果中..."
+                    text = "REVERSE EFFECT ACTIVE"
                     
                 if text:
                     text_surface = font.render(text, True, (255, 255, 0))

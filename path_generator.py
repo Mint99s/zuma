@@ -69,12 +69,24 @@ def smooth_path(points, segments=10):
     return smoothed
 
 def get_path_position(path, progress):
+    if not path:
+        return (0, 0)
+    
+    if progress <= 0:
+        return path[0]
+    
     if progress >= len(path) - 1:
         return path[-1]
+    
     index = int(progress)
     t = progress - index
+    
+    if index < 0:
+        return path[0]
+    
     if index >= len(path) - 1:
         return path[-1]
+    
     p1 = path[index]
     p2 = path[index + 1]
     x = p1[0] + (p2[0] - p1[0]) * t

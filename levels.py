@@ -17,28 +17,28 @@ class Level:
         
     def _configure_level(self):
         if self.level_number == 1:
-            self.name = "简单关卡"
+            self.name = "Easy Level"
             self.path = create_zigzag_path()
             self.target_score = 500
             self.ball_speed = 1.2
             self.spawn_interval = 3000
             self.color_count = 3
         elif self.level_number == 2:
-            self.name = "中等关卡"
+            self.name = "Medium Level"
             self.path = create_spiral_path()
             self.target_score = 1000
             self.ball_speed = 1.5
             self.spawn_interval = 2500
             self.color_count = 4
         elif self.level_number == 3:
-            self.name = "困难关卡"
+            self.name = "Hard Level"
             self.path = create_snake_path()
             self.target_score = 1500
             self.ball_speed = 1.8
             self.spawn_interval = 2000
             self.color_count = 5
         else:
-            self.name = f"高级关卡 {self.level_number}"
+            self.name = f"Advanced Level {self.level_number}"
             path_type = random.choice([create_zigzag_path, create_spiral_path, create_snake_path])
             self.path = path_type()
             self.target_score = 1500 + (self.level_number - 3) * 500

@@ -23,7 +23,7 @@ pygame.init()
 pygame.font.init()
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-pygame.display.set_caption("祖玛风格消除游戏")
+pygame.display.set_caption("Zuma-Style Match Game")
 clock = pygame.time.Clock()
 font = pygame.font.Font(None, 36)
 small_font = pygame.font.Font(None, 24)
@@ -51,17 +51,17 @@ def draw_background(screen):
             pygame.draw.circle(screen, (40, 40, 80), (x, y), 2)
 
 def draw_hud(screen, score, level, target_score, combo=0):
-    score_text = font.render(f"分数: {score}", True, (255, 255, 255))
+    score_text = font.render(f"Score: {score}", True, (255, 255, 255))
     screen.blit(score_text, (10, 10))
     
-    level_text = font.render(f"关卡: {level}", True, (255, 255, 255))
+    level_text = font.render(f"Level: {level}", True, (255, 255, 255))
     screen.blit(level_text, (10, 50))
     
-    target_text = small_font.render(f"目标: {target_score}", True, (200, 200, 200))
+    target_text = small_font.render(f"Target: {target_score}", True, (200, 200, 200))
     screen.blit(target_text, (10, 90))
     
     if combo > 1:
-        combo_text = font.render(f"连击 x{combo}!", True, (255, 255, 0))
+        combo_text = font.render(f"Combo x{combo}!", True, (255, 255, 0))
         screen.blit(combo_text, (SCREEN_WIDTH // 2 - combo_text.get_width() // 2, 10))
     
     progress_width = 200
@@ -80,20 +80,20 @@ def draw_hud(screen, score, level, target_score, combo=0):
 def draw_menu(screen):
     draw_background(screen)
     
-    title = font.render("祖玛风格消除游戏", True, (255, 255, 255))
+    title = font.render("Zuma-Style Match Game", True, (255, 255, 255))
     screen.blit(title, (SCREEN_WIDTH // 2 - title.get_width() // 2, 150))
     
     instructions = [
-        "游戏说明:",
-        "1. 鼠标移动控制炮台方向",
-        "2. 鼠标左键发射彩球",
-        "3. 三个或更多同色球相连可消除",
-        "4. 特殊球:",
-        "   S - 减速球: 减慢彩球移动速度",
-        "   B - 炸弹球: 爆炸消除周围彩球",
-        "   R - 倒退球: 让彩球暂时倒退",
-        "5. 达到目标分数通关",
-        "6. 彩球到达终点则失败"
+        "How to Play:",
+        "1. Move mouse to control shooter direction",
+        "2. Left click to shoot ball",
+        "3. Match 3+ same color balls to eliminate",
+        "4. Special Balls:",
+        "   S - Slow: Slow down all moving balls",
+        "   B - Bomb: Explode to clear nearby balls",
+        "   R - Reverse: Make balls move backwards",
+        "5. Reach target score to pass level",
+        "6. Balls reaching end = Game Over"
     ]
     
     y_offset = 220
@@ -102,7 +102,7 @@ def draw_menu(screen):
         screen.blit(text, (SCREEN_WIDTH // 2 - text.get_width() // 2, y_offset))
         y_offset += 25
     
-    start_text = font.render("按任意键开始游戏", True, (255, 255, 0))
+    start_text = font.render("Press any key to start", True, (255, 255, 0))
     screen.blit(start_text, (SCREEN_WIDTH // 2 - start_text.get_width() // 2, y_offset + 30))
     
     pygame.display.flip()
@@ -112,16 +112,16 @@ def draw_game_over(screen, score):
     overlay.fill((0, 0, 0, 180))
     screen.blit(overlay, (0, 0))
     
-    title = font.render("游戏结束!", True, (255, 0, 0))
+    title = font.render("Game Over!", True, (255, 0, 0))
     screen.blit(title, (SCREEN_WIDTH // 2 - title.get_width() // 2, 200))
     
-    score_text = font.render(f"最终分数: {score}", True, (255, 255, 255))
+    score_text = font.render(f"Final Score: {score}", True, (255, 255, 255))
     screen.blit(score_text, (SCREEN_WIDTH // 2 - score_text.get_width() // 2, 260))
     
-    restart_text = small_font.render("按 R 键重新开始", True, (200, 200, 200))
+    restart_text = small_font.render("Press R to restart", True, (200, 200, 200))
     screen.blit(restart_text, (SCREEN_WIDTH // 2 - restart_text.get_width() // 2, 320))
     
-    menu_text = small_font.render("按 ESC 键返回菜单", True, (200, 200, 200))
+    menu_text = small_font.render("Press ESC for menu", True, (200, 200, 200))
     screen.blit(menu_text, (SCREEN_WIDTH // 2 - menu_text.get_width() // 2, 350))
 
 def draw_level_complete(screen, score, level, is_final=False):
@@ -130,23 +130,23 @@ def draw_level_complete(screen, score, level, is_final=False):
     screen.blit(overlay, (0, 0))
     
     if is_final:
-        title = font.render("恭喜通关! 游戏胜利!", True, (0, 255, 0))
+        title = font.render("Congratulations! You Win!", True, (0, 255, 0))
     else:
-        title = font.render(f"关卡 {level} 完成!", True, (0, 255, 0))
+        title = font.render(f"Level {level} Complete!", True, (0, 255, 0))
     
     screen.blit(title, (SCREEN_WIDTH // 2 - title.get_width() // 2, 200))
     
-    score_text = font.render(f"当前分数: {score}", True, (255, 255, 255))
+    score_text = font.render(f"Current Score: {score}", True, (255, 255, 255))
     screen.blit(score_text, (SCREEN_WIDTH // 2 - score_text.get_width() // 2, 260))
     
     if not is_final:
-        next_text = small_font.render("按任意键进入下一关", True, (200, 200, 200))
+        next_text = small_font.render("Press any key for next level", True, (200, 200, 200))
         screen.blit(next_text, (SCREEN_WIDTH // 2 - next_text.get_width() // 2, 320))
     else:
-        restart_text = small_font.render("按 R 键重新开始", True, (200, 200, 200))
+        restart_text = small_font.render("Press R to restart", True, (200, 200, 200))
         screen.blit(restart_text, (SCREEN_WIDTH // 2 - restart_text.get_width() // 2, 320))
         
-        menu_text = small_font.render("按 ESC 键返回菜单", True, (200, 200, 200))
+        menu_text = small_font.render("Press ESC for menu", True, (200, 200, 200))
         screen.blit(menu_text, (SCREEN_WIDTH // 2 - menu_text.get_width() // 2, 350))
 
 def initialize_level(level_manager):
